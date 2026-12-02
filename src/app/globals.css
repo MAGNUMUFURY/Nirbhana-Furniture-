@@ -1,0 +1,38 @@
+
+@import "tailwindcss";
+
+/* Global Settings */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #ffffff;
+  color: #564510;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Link Settings */
+@layer base {
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+}
+/* Button Settings */
+button {
+  cursor: pointer;
+}
+
+/* Image Settings */
+img {
+  display: block;
+  max-width: 100%;
+}
