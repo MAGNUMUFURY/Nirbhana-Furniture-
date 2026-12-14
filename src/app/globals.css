@@ -36,3 +36,23 @@ img {
   display: block;
   max-width: 100%;
 }
+
+@keyframes product-gallery-slide {
+  from {
+    transform: translateX(var(--slide-from));
+  }
+
+  to {
+    transform: translateX(var(--slide-to));
+  }
+}
+
+.product-gallery-slide {
+  animation: product-gallery-slide 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-gallery-slide {
+    animation-duration: 1ms;
+  }
+}

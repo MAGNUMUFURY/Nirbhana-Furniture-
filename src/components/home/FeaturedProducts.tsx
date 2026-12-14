@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ProductCard from "@/src/components/products/ProductCard";
 import { products } from "@/src/lib/products";
 
 type FeaturedProductsProps = {
@@ -8,48 +9,37 @@ type FeaturedProductsProps = {
 export default function FeaturedProducts({
   title = "Featured Collection",
 }: FeaturedProductsProps) {
+  const featuredProducts = products.slice(0, 3);
+
   return (
     <section
       id="collection"
       aria-labelledby="collection-heading"
-      className="bg-[#faf9f6] px-8 py-16 lg:px-20 lg:py-24"
+      className="bg-[#faf9f6] px-6 py-16 md:px-10 lg:py-24"
     >
       <div className="mx-auto max-w-7xl">
         <h2
           id="collection-heading"
-          className="text-4xl font-semibold tracking-tight text-stone-900 md:text-5xl"
+          className="font-serif text-4xl leading-tight text-stone-900 md:text-5xl"
         >
           {title}
         </h2>
 
-        <ul className="mt-10 grid gap-6 md:grid-cols-3">
-          {products.map((product) => (
-            <li
-              key={product.id}
-              className="flex flex-col border-t-2 border-amber-800 bg-[#f0ebe3] p-6 lg:p-8"
-            >
-              <p className="text-xs font-semibold uppercase tracking-widest text-amber-800">
-                {product.category}
-              </p>
-
-              <h3 className="mt-5 text-3xl font-medium text-stone-900">
-                {product.name}
-              </h3>
-
-              <p className="mt-3 flex-1 leading-7 text-stone-600">
-                {product.description}
-              </p>
-
-              <Link
-                href={`/katalog/${product.id}`}
-                aria-label={`View product: ${product.name}`}
-                className="mt-6 inline-flex self-start items-center gap-2 border border-stone-700 px-4 py-2 text-sm font-semibold text-stone-900 transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4"
-              >
-                View product <span aria-hidden="true">→</span>
-              </Link>
-            </li>
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {featuredProducts.map((product) => (
+            <ProductCard key={product.id} product={product} />
           ))}
-        </ul>
+        </div>
+
+        <div className="mt-10 flex justify-center">
+          <Link
+            href="/katalog"
+            className="inline-flex min-h-11 items-center gap-3 border border-[#32170f] px-6 py-3 text-sm font-semibold text-[#32170f] transition-colors hover:bg-[#f0ebe3] focus-visible:outline-2 focus-visible:outline-offset-4"
+          >
+            View full collection
+            <span aria-hidden="true">→</span>
+          </Link>
+        </div>
       </div>
     </section>
   );
