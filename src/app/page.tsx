@@ -1,6 +1,7 @@
 import FeaturedProducts from "@/src/components/home/FeaturedProducts";
 import AboutSection from "@/src/components/home/AboutSection";
 import Footer from "@/src/components/layout/Footer";
+import WhatsAppContact from "@/src/components/products/WhatsAppContact";
 
 export default function Home() {
   return (
@@ -11,6 +12,8 @@ export default function Home() {
       </main>
 
       <Footer />
+
+      <WhatsAppContact />
     </>
   );
 }
