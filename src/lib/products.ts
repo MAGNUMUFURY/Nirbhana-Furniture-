@@ -212,7 +212,23 @@ export const products = [
       alt: `Teak coffe table, view ${number}`,
     }
     ))
-  }]
+  },
+  {
+    id : "coffe-table",
+    name: "nakas",
+    category: "Storage",
+    material: "Teak wood",
+    finishing : "Natural oil",
+    description: "A place to keep tableware close and display favorite pieces.",
+    image: photoPath("coffe-table", 1),
+    imageAlt: "Low teak coffe table with three cabinet doors",
+    gallery: [2, 3, 4, 5, 6, 7, 8, 9, 10].map((number) => ({
+      src: photoPath("coffe-table", number),
+      alt: `Teak coffe table, view ${number}`,
+    }
+    ))
+  }
+];
 
  
     
